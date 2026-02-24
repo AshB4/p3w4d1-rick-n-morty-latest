@@ -1,0 +1,18 @@
+:root {
+  --portal-green: #39FF14;
+  --portal-cyan: #00FFFF;
+  --space-dark: #0B0C2A;
+  --card-dark: #14162e;
+  --dead-gray: #444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at center, #1a1c4f 0%, #0B0C2A 70%);
+  color: white;
+}

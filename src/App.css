@@ -1,0 +1,91 @@
+.card {
+  width: 320px;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 60px auto;
+  text-align: center;
+  background-color: var(--card-dark);
+  border: 2px solid var(--portal-green);
+  box-shadow:
+    0 0 15px var(--portal-green),
+    0 0 30px rgba(57, 255, 20, 0.3);
+  transition: all 0.3s ease;
+}
+
+@keyframes portalPulse {
+  0% { box-shadow: 0 0 10px var(--portal-green); }
+  50% { box-shadow: 0 0 25px var(--portal-cyan); }
+  100% { box-shadow: 0 0 10px var(--portal-green); }
+}
+
+.card.alive {
+  animation: portalPulse 3s infinite;
+}
+
+.card.dead {
+  background-color: var(--dead-gray);
+  border: 2px solid #777;
+  box-shadow: none;
+}
+
+.card.dead img {
+  filter: grayscale(100%) brightness(70%);
+}
+
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  color: var(--portal-green);
+  text-shadow:
+    0 0 5px var(--portal-green),
+    0 0 15px var(--portal-cyan);
+}
+
+button {
+  margin: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--portal-green);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: var(--portal-cyan);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center,
+    rgba(57,255,20,0.15) 0%,
+    rgba(0,255,255,0.08) 20%,
+    transparent 60%);
+  animation: rotatePortal 40s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotatePortal {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  color: #ff4c4c;
+  margin-top: 10px;
+  font-weight: bold;
+  text-shadow: 0 0 5px red;
+}
